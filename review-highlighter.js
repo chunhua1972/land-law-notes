@@ -201,7 +201,23 @@
     }
     sourceText = parts.join("");
     render();
+    if (lessonId && window.parent !== window && location.origin !== "null") {
+      window.parent.postMessage({ type: "course-hub:review-ready" }, location.origin);
+    }
   }
+
+  body.addEventListener("course-hub:locate-highlight", (event) => {
+    const target = event.detail;
+    if (target?.scope !== course || target.lessonId !== lessonId || !target.entry) return;
+    event.preventDefault();
+
+    // The original text and offset identify the saved mark even if two excerpts look alike.
+    const entry = target.entry;
+    const saved = records().find((item) => item.start === entry.start && item.quote === entry.quote);
+    const range = supported && saved ? findRange(saved) : null;
+    target.located = Boolean(range);
+    if (range) locate(range);
+  });
 
   document.addEventListener("selectionchange", () => {
     const selection = capture();
