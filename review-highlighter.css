@@ -1,0 +1,210 @@
+::highlight(lesson-review) {
+  background-color: #ffec86;
+  color: #2d2c16;
+}
+
+::highlight(lesson-review-current) {
+  background-color: #ffc94e;
+  color: #2d2c16;
+  text-decoration: underline;
+}
+
+.review-tools {
+  position: relative;
+  border-top: 1px solid #e7ebe7;
+  background: #fffdf4;
+  color: #1e3932;
+}
+
+.review-tools [hidden] {
+  display: none;
+}
+
+.review-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 1320px;
+  min-height: 54px;
+  margin: 0 auto;
+  padding: 6px 24px;
+}
+
+.review-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.review-ink {
+  width: 15px;
+  height: 15px;
+  border: 1px solid #a68031;
+  border-radius: 4px;
+  background: #ffec86;
+  transform: rotate(-12deg);
+}
+
+.review-hint {
+  flex: 1;
+  margin: 0;
+  font-size: 13px;
+  color: #4e5b52;
+}
+
+.review-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid #c9d6cd;
+  border-radius: 8px;
+  background: #fff;
+  color: #1e3932;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.review-btn:hover,
+.review-btn[aria-expanded="true"] {
+  border-color: #537b65;
+  background: #eaf2ec;
+}
+
+.review-add {
+  border-color: #b69435;
+  background: #ffea89;
+  color: #3c300c;
+}
+
+.review-add:hover,
+.review-add[data-selection="true"] {
+  border-color: #8c6516;
+  background: #ffda6c;
+}
+
+.review-add:disabled {
+  opacity: .58;
+  cursor: default;
+}
+
+.review-tools button:focus-visible {
+  outline: 2px solid #00754a;
+  outline-offset: 2px;
+}
+
+.review-count {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 1.55em;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 20px;
+  background: #e8f0ea;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: max(14px, calc((100% - 1272px) / 2));
+  width: min(420px, calc(100% - 28px));
+  max-height: min(52vh, 400px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  border: 1px solid #c9d6cd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(30, 57, 50, .17);
+}
+
+.review-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-panel-title {
+  margin: 0;
+  font-size: 15px;
+}
+
+.review-empty {
+  margin: 10px 0 0;
+  color: #4e5b52;
+  font-size: 13px;
+}
+
+.review-list {
+  display: grid;
+  gap: 7px;
+  padding: 0;
+  margin: 9px 0 0;
+  list-style: none;
+}
+
+.review-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  background: #fff9df;
+  border-radius: 8px;
+}
+
+.review-quote {
+  flex: 1;
+  min-width: 0;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  text-align: start;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.review-quote:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 670px) {
+  .review-row {
+    gap: 7px;
+    padding: 7px 14px;
+  }
+
+  .review-label {
+    margin-right: auto;
+  }
+
+  .review-hint {
+    flex-basis: 100%;
+    order: 1;
+    line-height: 1.4;
+  }
+
+  .review-row {
+    flex-wrap: wrap;
+  }
+
+  .review-btn {
+    min-height: 40px;
+    padding-inline: 9px;
+  }
+}
+
+@media print {
+  .review-tools {
+    display: none;
+  }
+}

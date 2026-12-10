@@ -521,6 +521,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="review-highlighter.css" />
 </head>
 <body>
   <!-- 上方標題區（House Green #1E3932） -->
@@ -560,8 +561,8 @@
   </header>
 
   <!-- 置頂常駐：法條原文快速檢索列（捲動時永遠停駐頂端，隨時點選參考法條原文） -->
-  <nav class="law-sticky-bar" aria-label="法條原文快速檢索">
-    <div class="law-sticky-inner">
+  <div class="law-sticky-bar">
+    <nav class="law-sticky-inner" aria-label="法條原文快速檢索">
       <span class="law-sticky-label">📖 法條原文檢索</span>
       <form class="law-quick-form" id="lawQuickForm">
         <input
@@ -584,8 +585,8 @@
       <button type="button" class="law-open-all-btn" id="openLawDrawerBtn">
         <span>📚 參考法條原文</span>
       </button>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
   <!-- 右側滑出式：法條原文檢索抽屜 -->
   <div class="law-drawer-backdrop" id="lawDrawerBackdrop" aria-hidden="true"></div>
@@ -811,6 +812,7 @@
         lessonTitleEl.textContent = lesson.title;
         lessonLeadEl.textContent = lesson.lead;
         lessonBodyEl.innerHTML = lesson.content;
+        lessonBodyEl.dataset.reviewLesson = lesson.id;
 
         // 課綱表格點擊跳轉
         lessonBodyEl.querySelectorAll("[data-jump]").forEach((row) => {
@@ -1159,5 +1161,6 @@
       });
     })();
   </script>
+  <script src="review-highlighter.js" data-review-course="equalization"></script>
 </body>
 </html>
